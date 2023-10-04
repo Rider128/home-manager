@@ -9,8 +9,8 @@
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
-  home.username = "matthieu";
-  home.homeDirectory = "/home/matthieu";
+  home.username = "md271228";
+  home.homeDirectory = "/home/md271228";
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -24,9 +24,18 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = [
+  #CLI tools 
     pkgs.alejandra
     pkgs.vale
-    pkgs.chromium
+    pkgs.starship
+    pkgs.git
+
+#Desktop tools
+    pkgs.buttercup-desktop
+    pkgs.bitwarden
+    pkgs.drawio
+    pkgs.element-desktop
+
   ];
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
@@ -69,6 +78,24 @@
     yzhang.markdown-all-in-one
     github.copilot
     ];
+  };
+
+  #Chromium
+  programs.chromium = {
+  enable = true;
+  commandLineArgs = 
+  [
+  "--no-sandbox"
+  ];
+  extensions = 
+  [
+  {id = "heflipieckodmcppbnembejjmabajjjj";}#Buttercup
+  {id = "cjpalhdlnbpafiamejdnhcphjbkeiagm";}#Ublock origin
+  {id = "nngceckbapebfimnlniiiahkandclblb";}#Bitwarden
+
+  ];
+
+
   };
 
   #neovim
