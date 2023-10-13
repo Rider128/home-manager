@@ -1,10 +1,12 @@
-{ config, pkgs, lib, ... }:
-
 {
-
+  config,
+  pkgs,
+  lib,
+  ...
+}: {
   nix = {
     package = pkgs.nix;
-    settings.experimental-features = [ "nix-command" "flakes" ];
+    settings.experimental-features = ["nix-command" "flakes"];
   };
 
   # Home Manager needs a bit of information about you and the paths it should
@@ -24,18 +26,17 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = [
-  #CLI tools 
+    #CLI tools
     pkgs.alejandra
     pkgs.vale
     pkgs.starship
     pkgs.git
 
-#Desktop tools
+    #Desktop tools
     pkgs.buttercup-desktop
     pkgs.bitwarden
     pkgs.drawio
     pkgs.element-desktop
-
   ];
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
@@ -63,7 +64,7 @@
   #
   # if you don't want to manage your shell through Home Manager.
   home.sessionVariables = {
-      EDITOR = "neovim";
+    EDITOR = "neovim";
   };
 
   # Let Home Manager install and manage itself.
@@ -71,31 +72,34 @@
 
   #Vscode
   programs.vscode = {
-  enable = true;
-  extensions = with pkgs.vscode-extensions; [
-    dracula-theme.theme-dracula
-    vscodevim.vim
-    yzhang.markdown-all-in-one
-    github.copilot
+    enable = true;
+    extensions = with pkgs.vscode-extensions; [
+      dracula-theme.theme-dracula
+      yzhang.markdown-all-in-one
+      github.copilot
     ];
   };
 
   #Chromium
   programs.chromium = {
-  enable = true;
-  commandLineArgs = 
-  [
-  "--no-sandbox"
-  ];
-  extensions = 
-  [
-  {id = "heflipieckodmcppbnembejjmabajjjj";}#Buttercup
-  {id = "cjpalhdlnbpafiamejdnhcphjbkeiagm";}#Ublock origin
-  {id = "nngceckbapebfimnlniiiahkandclblb";}#Bitwarden
+    enable = true;
+    commandLineArgs = [
+      #if the host have a policy to disable sandboxing
+      #"--no-sandbox"
+    ];
 
-  ];
+    #extraOpts = {
+    #  "BrowserSignin" = 0;
+    #  "SyncDisabled" = true;
+    #  "PasswordManagerEnabled" = false;
+    #};
 
-
+    extensions = [
+      {id = "heflipieckodmcppbnembejjmabajjjj";} #Buttercup
+      {id = "cjpalhdlnbpafiamejdnhcphjbkeiagm";} #Ublock origin
+      {id = "nngceckbapebfimnlniiiahkandclblb";} #Bitwarden
+      {id = "oldceeleldhonbafppcapldpdifcinji";} #Drawio
+    ];
   };
 
   #neovim
