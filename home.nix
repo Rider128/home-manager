@@ -9,6 +9,12 @@
     settings.experimental-features = ["nix-command" "flakes"];
   };
 
+  #Compatibility with generic linux
+
+  targets.genericLinux.enable = true;
+  xdg.mime.enable = true;
+  xdg.systemDirs.data = ["${config.home.homeDirectory}/.nix-profile/share/applications"];
+
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "md271228";
@@ -29,7 +35,6 @@
     #CLI tools
     pkgs.alejandra
     pkgs.vale
-    pkgs.starship
     pkgs.git
 
     #Desktop tools
@@ -37,7 +42,14 @@
     pkgs.bitwarden
     pkgs.drawio
     pkgs.element-desktop
+    pkgs.remmina
+    pkgs.termius
+    pkgs.endeavour
   ];
+
+  # Services
+  services.clipman.enable = false;
+
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
   home.file = {
@@ -65,6 +77,7 @@
   # if you don't want to manage your shell through Home Manager.
   home.sessionVariables = {
     EDITOR = "neovim";
+    BROWSER = "chromium";
   };
 
   # Let Home Manager install and manage itself.
@@ -74,9 +87,30 @@
   programs.vscode = {
     enable = true;
     extensions = with pkgs.vscode-extensions; [
-      dracula-theme.theme-dracula
       yzhang.markdown-all-in-one
       github.copilot
+      kamadorueda.alejandra
+      ms-vscode.cpptools
+      ms-vscode.cpptools
+      ms-dotnettools.csharp
+      ms-vscode-remote.remote-containers
+      ms-azuretools.vscode-docker
+      dracula-theme.theme-dracula
+      eamodio.gitlens
+      ms-python.isort
+      ms-toolsai.jupyter
+      ms-toolsai.vscode-jupyter-cell-tags
+      ms-toolsai.jupyter-keymap
+      ms-toolsai.jupyter-renderers
+      ms-toolsai.vscode-jupyter-slideshow
+      ms-vsliveshare.vsliveshare
+      sumneko.lua
+      ms-vscode.powershell
+      esbenp.prettier-vscode
+      ms-python.vscode-pylance
+      ms-python.python
+      ms-vscode-remote.remote-ssh
+      redhat.vscode-yaml
     ];
   };
 
@@ -86,6 +120,7 @@
     commandLineArgs = [
       #if the host have a policy to disable sandboxing
       #"--no-sandbox"
+      "--ignore-certificate-errors"
     ];
 
     #extraOpts = {
@@ -99,11 +134,37 @@
       {id = "cjpalhdlnbpafiamejdnhcphjbkeiagm";} #Ublock origin
       {id = "nngceckbapebfimnlniiiahkandclblb";} #Bitwarden
       {id = "oldceeleldhonbafppcapldpdifcinji";} #Drawio
+      {id = "gphhapmejobijbbhgpjhcjognlahblep";} #Gnome Extensions
     ];
   };
 
   #neovim
   programs.neovim = {
+    enable = true;
+  };
+
+  programs.tmux = {
+    enable = true;
+  };
+
+  programs.zsh = {
+    enable = true;
+    enableAutosuggestions = true;
+    initExtra = ''
+      bindkey "^[[1;5C" forward-word
+      bindkey "^[[1;5D" backward-word
+    '';
+  };
+
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  programs.alacritty = {
+    enable = true;
+  };
+  wayland.windowManager.sway = {
     enable = true;
   };
 }
