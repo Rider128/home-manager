@@ -36,6 +36,10 @@
     pkgs.alejandra
     pkgs.vale
     pkgs.git
+    pkgs.quarto
+    pkgs.rnix-lsp
+    pkgs.nix-output-monitor
+    pkgs.sshuttle
 
     #Desktop tools
     pkgs.buttercup-desktop
@@ -83,88 +87,16 @@
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
-  #Vscode
-  programs.vscode = {
-    enable = true;
-    extensions = with pkgs.vscode-extensions; [
-      yzhang.markdown-all-in-one
-      github.copilot
-      kamadorueda.alejandra
-      ms-vscode.cpptools
-      ms-vscode.cpptools
-      ms-dotnettools.csharp
-      ms-vscode-remote.remote-containers
-      ms-azuretools.vscode-docker
-      dracula-theme.theme-dracula
-      eamodio.gitlens
-      ms-python.isort
-      ms-toolsai.jupyter
-      ms-toolsai.vscode-jupyter-cell-tags
-      ms-toolsai.jupyter-keymap
-      ms-toolsai.jupyter-renderers
-      ms-toolsai.vscode-jupyter-slideshow
-      ms-vsliveshare.vsliveshare
-      sumneko.lua
-      ms-vscode.powershell
-      esbenp.prettier-vscode
-      ms-python.vscode-pylance
-      ms-python.python
-      ms-vscode-remote.remote-ssh
-      redhat.vscode-yaml
-    ];
-  };
-
-  #Chromium
-  programs.chromium = {
-    enable = true;
-    commandLineArgs = [
-      #if the host have a policy to disable sandboxing
-      #"--no-sandbox"
-      "--ignore-certificate-errors"
-    ];
-
-    #extraOpts = {
-    #  "BrowserSignin" = 0;
-    #  "SyncDisabled" = true;
-    #  "PasswordManagerEnabled" = false;
-    #};
-
-    extensions = [
-      {id = "heflipieckodmcppbnembejjmabajjjj";} #Buttercup
-      {id = "cjpalhdlnbpafiamejdnhcphjbkeiagm";} #Ublock origin
-      {id = "nngceckbapebfimnlniiiahkandclblb";} #Bitwarden
-      {id = "oldceeleldhonbafppcapldpdifcinji";} #Drawio
-      {id = "gphhapmejobijbbhgpjhcjognlahblep";} #Gnome Extensions
-    ];
-  };
-
   #neovim
   programs.neovim = {
     enable = true;
-  };
-
-  programs.tmux = {
-    enable = true;
-  };
-
-  programs.zsh = {
-    enable = true;
-    enableAutosuggestions = true;
-    initExtra = ''
-      bindkey "^[[1;5C" forward-word
-      bindkey "^[[1;5D" backward-word
-    '';
   };
 
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
   };
-
-  programs.alacritty = {
-    enable = true;
-  };
-  wayland.windowManager.sway = {
-    enable = true;
-  };
+  #programs.alacritty = {
+  #  enable = true;
+  #};
 }
