@@ -30,6 +30,9 @@
         ./zsh.nix
         ./vscode.nix
         ./chromium.nix
+        ./polybar.nix
+        ./dunst.nix
+        ./neovim.nix
       ];
 
       # Optionally use extraSpecialArgs

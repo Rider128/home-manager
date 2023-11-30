@@ -80,7 +80,7 @@
   #
   # if you don't want to manage your shell through Home Manager.
   home.sessionVariables = {
-    EDITOR = "neovim";
+    EDITOR = "nvim";
     BROWSER = "chromium";
   };
 
@@ -88,9 +88,6 @@
   programs.home-manager.enable = true;
 
   #neovim
-  programs.neovim = {
-    enable = true;
-  };
 
   programs.starship = {
     enable = true;
