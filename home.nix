@@ -40,6 +40,7 @@
     pkgs.rnix-lsp
     pkgs.nix-output-monitor
     pkgs.sshuttle
+    pkgs.shfmt
 
     #Desktop tools
     pkgs.buttercup-desktop
