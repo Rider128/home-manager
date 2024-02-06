@@ -41,6 +41,7 @@
     pkgs.nix-output-monitor
     pkgs.sshuttle
     pkgs.shfmt
+    pkgs.nerdfonts
 
     #Desktop tools
     pkgs.buttercup-desktop
