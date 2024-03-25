@@ -37,11 +37,11 @@
     pkgs.vale
     pkgs.git
     pkgs.quarto
-    pkgs.rnix-lsp
     pkgs.nix-output-monitor
     pkgs.sshuttle
     pkgs.shfmt
     pkgs.nerdfonts
+    pkgs.termshark
 
     #Desktop tools
     pkgs.buttercup-desktop
@@ -51,6 +51,9 @@
     pkgs.remmina
     pkgs.termius
     pkgs.endeavour
+    pkgs.gnome.gnome-boxes
+    pkgs.picocom
+    pkgs.wireshark
   ];
 
   # Services
