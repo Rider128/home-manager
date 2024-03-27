@@ -12,7 +12,6 @@
       github.copilot
       kamadorueda.alejandra
       ms-vscode.cpptools
-      ms-vscode.cpptools
       ms-dotnettools.csharp
       ms-vscode-remote.remote-containers
       ms-azuretools.vscode-docker
