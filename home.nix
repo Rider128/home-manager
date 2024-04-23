@@ -31,6 +31,22 @@
   nixpkgs.config.allowUnfreePredicate = _: true;
   # The home.packages option allows you to install Nix packages into your
   # environment.
+
+  wayland.windowManager.hyprland.enable = true;
+
+  wayland.windowManager.hyprland.extraConfig = ''
+    # window resize
+    bind = $mod, S, submap, resize
+
+    submap = resize
+    binde = , right, resizeactive, 10 0
+    binde = , left, resizeactive, -10 0
+    binde = , up, resizeactive, 0 -10
+    binde = , down, resizeactive, 0 10
+    bind = , escape, submap, reset
+    submap = reset
+  '';
+
   home.packages = [
     #CLI tools
     pkgs.alejandra
@@ -57,6 +73,7 @@
     pkgs.gnome.gnome-boxes
     pkgs.picocom
     pkgs.wireshark
+    pkgs.xfce.thunar
   ];
 
   # Services
