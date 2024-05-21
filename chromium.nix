@@ -25,6 +25,7 @@
       {id = "nngceckbapebfimnlniiiahkandclblb";} #Bitwarden
       {id = "oldceeleldhonbafppcapldpdifcinji";} #Drawio
       {id = "gphhapmejobijbbhgpjhcjognlahblep";} #Gnome Extensions
+      {id = "efobhjmgoddhfdhaflheioeagkcknoji";} #Vertical Tabs
     ];
   };
 }
