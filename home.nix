@@ -47,6 +47,8 @@
     submap = reset
   '';
 
+  #services.hyprpaper.enable = true;
+
   home.packages = [
     #CLI tools
     pkgs.alejandra
@@ -78,6 +80,7 @@
     pkgs.flameshot
     pkgs.inkscape
     pkgs.gimp
+    pkgs.hyprlock
   ];
 
   # Services
