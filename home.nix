@@ -59,6 +59,7 @@
     pkgs.nerdfonts
     pkgs.termshark
     pkgs.nil
+    pkgs.dotnet-sdk_8
 
     #Desktop tools
     pkgs.copyq
@@ -74,6 +75,9 @@
     pkgs.picocom
     pkgs.wireshark
     pkgs.xfce.thunar
+    pkgs.flameshot
+    pkgs.inkscape
+    pkgs.gimp
   ];
 
   # Services
