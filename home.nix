@@ -62,6 +62,10 @@
     pkgs.termshark
     pkgs.nil
     pkgs.dotnet-sdk_8
+    pkgs.ollama
+    pkgs.kubectl
+    pkgs.k9s
+    pkgs.gitoxide
 
     #Desktop tools
     pkgs.copyq
@@ -81,6 +85,7 @@
     pkgs.inkscape
     pkgs.gimp
     pkgs.hyprlock
+    pkgs.pavucontrol
   ];
 
   # Services
