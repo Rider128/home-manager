@@ -31,6 +31,12 @@
       ms-python.python
       ms-vscode-remote.remote-ssh
       redhat.vscode-yaml
+      aaron-bond.better-comments
+      grapecity.gc-excelviewer
+      gruntfuggly.todo-tree
+      catppuccin.catppuccin-vsc-icons
+      mechatroner.rainbow-csv
+      oderwat.indent-rainbow
     ];
   };
 }
