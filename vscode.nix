@@ -37,6 +37,8 @@
       catppuccin.catppuccin-vsc-icons
       mechatroner.rainbow-csv
       oderwat.indent-rainbow
+      vscode-extensions.bbenoist.nix
+      jnoortheen.nix-ide
     ];
   };
 }
