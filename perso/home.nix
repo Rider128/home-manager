@@ -17,8 +17,8 @@
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
-  home.username = "md271228";
-  home.homeDirectory = "/home/md271228";
+  home.username = "mdaniel-thomas";
+  home.homeDirectory = "/home/mdaniel-thomas";
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -68,6 +68,8 @@
     pkgs.colmena
     pkgs.cmake
     pkgs.restic
+    pkgs.keychain
+    pkgs.freshfetch
 
     #Desktop tools
     pkgs.copyq

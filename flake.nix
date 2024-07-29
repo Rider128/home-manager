@@ -19,7 +19,7 @@
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
   in {
-    homeConfigurations."md271228" = home-manager.lib.homeManagerConfiguration {
+    homeConfigurations.pro = home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
 
       # Specify your home configuration modules here, for example,
@@ -34,9 +34,16 @@
         ./dunst.nix
         ./neovim.nix
       ];
-
-      # Optionally use extraSpecialArgs
-      # to pass through arguments to home.nix
     };
+    homeConfigurations.perso = home-manager.lib.homeManagerConfiguration {
+      inherit pkgs;
+      modules = [
+        ./perso
+        
+
+      ];
+
+    };
+    
   };
 }

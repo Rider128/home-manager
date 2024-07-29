@@ -1,0 +1,65 @@
+{pkgs, ...}: {
+  programs.zsh = {
+    enable = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+
+    initExtra = ''
+      bindkey "^[[1;5C" forward-word
+      bindkey "^[[1;5D" backward-word
+
+      bindkey '^R' history-incremental-search-backward
+
+      eval $(keychain --eval ~/.ssh/id_rsa* --quiet)
+      eval $(keychain --eval --agents ssh --quick --quiet)
+
+      source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh
+      # History
+      HISTSIZE=5000
+      HISTFILE=~/.zsh_history
+      SAVEHIST=$HISTSIZE
+      HISTDUP=erase
+      setopt appendhistory
+      setopt sharehistory
+      setopt hist_ignore_space
+      setopt hist_ignore_all_dups
+      setopt hist_save_no_dups
+      setopt hist_ignore_dups
+      setopt hist_find_no_dups
+      # Completion styling
+      zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+      zstyle ':completion:*' menu no
+      zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+      zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
+      eval "$(fzf --zsh)"
+
+    '';
+    shellAliases = {
+      ll = "ls -lh";
+      la = "ls -la";
+      l = "ls -l";
+      grep = "grep --color=auto";
+      egrep = "egrep --color=auto";
+      fgrep = "fgrep --color=auto";
+      mkdir = "mkdir -p";
+      ssha = "ssh -o \"UserKnownHostsFile=/dev/null\" -o \"StrictHostKeyChecking=no\"";
+      loadd = "autorandr -l";
+    };
+    oh-my-zsh.plugins = [
+      "git"
+      "sudo"
+      "kubectl"
+    ];
+  };
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+    enableBashIntegration = true;
+    historyWidgetOptions = ["--sort" "--exact"];
+  };
+  programs.zoxide = {
+    enable = true;
+  };
+
+  programs.zsh.oh-my-zsh.enable = true;
+}
