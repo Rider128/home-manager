@@ -39,11 +39,7 @@
       inherit pkgs;
       modules = [
         ./perso
-        
-
       ];
-
     };
-    
   };
 }

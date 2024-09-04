@@ -5,7 +5,7 @@
   ...
 }: {
   nix = {
-    package = pkgs.nix;
+    package = pkgs.nixVersions.nix_2_23;
     settings.experimental-features = ["nix-command" "flakes"];
   };
 
@@ -17,8 +17,8 @@
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
-  home.username = "mdaniel-thomas";
-  home.homeDirectory = "/home/mdaniel-thomas";
+  home.username = "matthieu";
+  home.homeDirectory = "/home/matthieu";
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -70,6 +70,7 @@
     pkgs.restic
     pkgs.keychain
     pkgs.freshfetch
+    pkgs.poetry
 
     #Desktop tools
     pkgs.copyq
@@ -93,6 +94,7 @@
     pkgs.lens
     pkgs.filezilla
     pkgs.handbrake
+    pkgs.discord
   ];
 
   # Services
