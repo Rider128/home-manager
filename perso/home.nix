@@ -5,7 +5,7 @@
   ...
 }: {
   nix = {
-    package = pkgs.nixVersions.nix_2_23;
+    package = lib.mkForce pkgs.nixVersions.nix_2_23;
     settings.experimental-features = ["nix-command" "flakes"];
   };
 
