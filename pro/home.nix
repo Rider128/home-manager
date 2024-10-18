@@ -5,7 +5,7 @@
   ...
 }: {
   nix = {
-    package = pkgs.nix;
+    package = lib.mkForce pkgs.nixVersions.nix_2_23;
     settings.experimental-features = ["nix-command" "flakes"];
   };
 
@@ -18,7 +18,7 @@
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "md271228";
-  home.homeDirectory = "/home/mdanielthomas";
+  home.homeDirectory = "/home/md271228";
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -60,10 +60,8 @@
     pkgs.nerdfonts
     pkgs.termshark
     pkgs.nil
-    pkgs.dotnet-sdk_8
-    pkgs.ollama
+    #pkgs.ollama
     pkgs.kubectl
-    pkgs.k9s
     pkgs.gitoxide
     pkgs.colmena
     pkgs.cmake
@@ -72,8 +70,8 @@
     #Desktop tools
     pkgs.copyq
     pkgs.buttercup-desktop
-    pkgs.bitwarden
-    #pkgs.drawio
+    #pkgs.bitwarden
+    pkgs.drawio
     pkgs.warp-terminal
     pkgs.element-desktop
     pkgs.remmina
@@ -90,7 +88,6 @@
     pkgs.pavucontrol
     pkgs.lens
     pkgs.filezilla
-    pkgs.handbrake
   ];
 
   # Services

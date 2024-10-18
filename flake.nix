@@ -25,14 +25,7 @@
       # Specify your home configuration modules here, for example,
       # the path to your home.nix.
       modules = [
-        ./home.nix
-        ./tmux.nix
-        ./zsh.nix
-        ./vscode.nix
-        ./chromium.nix
-        ./polybar.nix
-        ./dunst.nix
-        ./neovim.nix
+        ./pro
       ];
     };
     homeConfigurations.perso = home-manager.lib.homeManagerConfiguration {
