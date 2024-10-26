@@ -31,6 +31,10 @@
     homeConfigurations.perso = home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
       modules = [
+        {
+          home.username = "matthieu";
+          home.homeDirectory = "/home/matthieu";
+        }
         ./perso
       ];
     };

@@ -66,12 +66,11 @@
     pkgs.keychain
     pkgs.freshfetch
     pkgs.poetry
-
     #Desktop tools
     pkgs.copyq
     pkgs.buttercup-desktop
     pkgs.bitwarden
-    #pkgs.drawio
+    pkgs.drawio
     pkgs.warp-terminal
     pkgs.element-desktop
     pkgs.remmina
