@@ -76,7 +76,6 @@
     pkgs.remmina
     pkgs.termius
     pkgs.endeavour
-    pkgs.gnome.gnome-boxes
     pkgs.picocom
     pkgs.wireshark
     pkgs.xfce.thunar

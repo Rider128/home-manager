@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  nixgl,
   ...
 }: {
   nix = {
@@ -50,6 +51,7 @@
 
   home.packages = [
     #CLI tools
+    pkgs.nixd
     pkgs.alejandra
     pkgs.vale
     pkgs.git
@@ -60,24 +62,26 @@
     pkgs.nerdfonts
     pkgs.termshark
     pkgs.nil
-    #pkgs.ollama
+    pkgs.ollama
     pkgs.kubectl
     pkgs.gitoxide
     pkgs.colmena
     pkgs.cmake
     pkgs.restic
+    pkgs.watchexec
+    pkgs.jujutsu
+    pkgs.btop
 
     #Desktop tools
     pkgs.copyq
     pkgs.buttercup-desktop
-    #pkgs.bitwarden
+    pkgs.bitwarden
     pkgs.drawio
     pkgs.warp-terminal
     pkgs.element-desktop
     pkgs.remmina
     pkgs.termius
     pkgs.endeavour
-    pkgs.gnome.gnome-boxes
     pkgs.picocom
     pkgs.wireshark
     pkgs.xfce.thunar
@@ -91,7 +95,7 @@
   ];
 
   # Services
-  services.clipman.enable = false;
+  #services.clipman.enable = false;
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
