@@ -6,7 +6,7 @@
   ...
 }: {
   nix = {
-    package = lib.mkForce pkgs.nixVersions.nix_2_23;
+    package = lib.mkForce pkgs.nixVersions.nix_2_25;
     settings.experimental-features = ["nix-command" "flakes"];
   };
 
@@ -59,7 +59,7 @@
     pkgs.nix-output-monitor
     pkgs.sshuttle
     pkgs.shfmt
-    pkgs.nerdfonts
+    pkgs.nerd-fonts.jetbrains-mono
     pkgs.termshark
     pkgs.nil
     pkgs.ollama
@@ -71,12 +71,13 @@
     pkgs.watchexec
     pkgs.jujutsu
     pkgs.btop
+    pkgs.inetutils
 
     #Desktop tools
     pkgs.copyq
     pkgs.buttercup-desktop
     pkgs.bitwarden
-    pkgs.drawio
+    #pkgs.drawio
     pkgs.warp-terminal
     pkgs.element-desktop
     pkgs.remmina
@@ -92,6 +93,7 @@
     pkgs.pavucontrol
     pkgs.lens
     pkgs.filezilla
+    pkgs.kitty
   ];
 
   # Services
