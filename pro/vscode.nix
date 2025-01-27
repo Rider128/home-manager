@@ -6,7 +6,9 @@
 }: {
   #Vscode
   programs.vscode = {
-    enable = true;
+    enable = false;
+    #package = pkgs.vscode;
+
     # extensions = with pkgs.vscode-extensions; [
     #   yzhang.markdown-all-in-one
     #   github.copilot

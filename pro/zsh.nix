@@ -60,6 +60,10 @@
   programs.zoxide = {
     enable = true;
   };
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+  };
 
   programs.zsh.oh-my-zsh.enable = true;
 }

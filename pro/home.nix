@@ -81,7 +81,7 @@
     pkgs.warp-terminal
     pkgs.element-desktop
     pkgs.remmina
-    pkgs.termius
+    #pkgs.termius
     pkgs.endeavour
     pkgs.picocom
     pkgs.wireshark
@@ -133,11 +133,6 @@
   programs.home-manager.enable = true;
 
   #neovim
-
-  programs.starship = {
-    enable = true;
-    enableZshIntegration = true;
-  };
 
   #programs.alacritty = {
   #  enable = true;

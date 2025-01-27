@@ -19,8 +19,7 @@
       catppuccin-nvim
       vim-nix
       neogit
-      barbar-nvim
-      barbecue-nvim
+      nvim-web-devicons
       {
         plugin = vim-startify;
         config = "let g:startify_change_to_vcs_root = 0";

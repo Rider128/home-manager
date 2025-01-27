@@ -4,10 +4,12 @@
     ./dunst.nix
     ./direnv.nix
     ./home.nix
-    ./neovim.nix
+    #./neovim.nix
+    ./nvf.nix
+    ./jj.nix
     ./polybar.nix
     ./tmux.nix
-    ./vscode.nix
+    # ./vscode.nix
     ./zsh.nix
   ];
 }
