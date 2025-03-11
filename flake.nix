@@ -19,16 +19,20 @@
       # for example:
       inputs.obsidian-nvim.follows = "obsidian-nvim"; # <- this will use the obsidian-nvim from your inputs
     };
+    epnix.url = "github:epics-extensions/epnix";
   };
 
   outputs = {
     nixpkgs,
     home-manager,
     nvf,
+    epnix,
     ...
   }: let
-    system = "x86_64-linux";
-    pkgs = nixpkgs.legacyPackages.${system};
+    pkgs = import nixpkgs {
+      system = "x86_64-linux";
+      overlays = [epnix.overlays.default];
+    };
   in {
     homeConfigurations.pro = home-manager.lib.homeManagerConfiguration {
       inherit pkgs;

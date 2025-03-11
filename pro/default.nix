@@ -11,5 +11,6 @@
     ./tmux.nix
     # ./vscode.nix
     ./zsh.nix
+    ./epnix.nix
   ];
 }
