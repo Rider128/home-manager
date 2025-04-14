@@ -6,7 +6,7 @@
   ...
 }: {
   nix = {
-    package = lib.mkForce pkgs.nixVersions.nix_2_25;
+    package = lib.mkForce pkgs.nixVersions.nix_2_28;
     settings.experimental-features = ["nix-command" "flakes"];
   };
 
@@ -93,6 +93,8 @@
     pkgs.lens
     pkgs.filezilla
     pkgs.kitty
+    #pkgs.tlclient
+    pkgs.bluetui
   ];
 
   # Services
