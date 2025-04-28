@@ -19,7 +19,13 @@ test:
     stage: test
     script:
     - nix flake check $NIX_BUILD_FLAGS
-build:
+
+build-perso:
     stage: build
     script:
-    - nix run "nixpkgs#home-manager" -- build
+    - nix run "nixpkgs#home-manager" -- build .#perso
+
+build-pro:
+  stage: build
+  script:
+  - nix run "nixpkgs#home-manager" -- build --flake .#pro
