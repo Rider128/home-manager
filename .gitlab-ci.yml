@@ -23,7 +23,7 @@ test:
 build-perso:
     stage: build
     script:
-    - nix run "nixpkgs#home-manager" -- build .#perso
+    - nix run "nixpkgs#home-manager" -- build --flake .#perso
 
 build-pro:
   stage: build
