@@ -25,7 +25,6 @@
           trouble.enable = true;
           lspSignature.enable = true;
           otter-nvim.enable = true;
-          #lsplines.enable = true;
           nvim-docs-view.enable = true;
         };
 
@@ -71,7 +70,7 @@
           assembly.enable = false;
           astro.enable = false;
           nu.enable = false;
-          csharp.enable = false;
+          csharp.enable = true;
           julia.enable = false;
           vala.enable = false;
           scala.enable = false;
@@ -153,12 +152,12 @@
         };
 
         minimap = {
-          minimap-vim.enable = false;
+          minimap-vim.enable = true;
           codewindow.enable = true; # lighter, faster, and uses lua for configuration
         };
 
         dashboard = {
-          dashboard-nvim.enable = false;
+          dashboard-nvim.enable = true;
           alpha.enable = true;
         };
 
@@ -235,7 +234,7 @@
         };
 
         session = {
-          nvim-session-manager.enable = false;
+          nvim-session-manager.enable = true;
         };
 
         gestures = {
@@ -247,7 +246,7 @@
         };
 
         presence = {
-          neocord.enable = false;
+          neocord.enable = true;
         };
       };
       vim.lsp = {
