@@ -31,7 +31,7 @@
   }: let
     pkgs = import nixpkgs {
       system = "x86_64-linux";
-      #overlays = [epnix.overlays.default];
+      overlays = [epnix.overlays.default];
 
       epnix = epnix.x86_64-linux.default;
     };

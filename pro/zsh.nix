@@ -46,6 +46,7 @@
         ssha = "ssh -o \"UserKnownHostsFile=/dev/null\" -o \"StrictHostKeyChecking=no\"";
         loadd = "autorandr -l";
         mkt = "cd $(mktemp -d)";
+        v = "vim";
       };
       oh-my-zsh.plugins = [
         "git"
