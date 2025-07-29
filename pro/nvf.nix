@@ -226,10 +226,16 @@
         };
 
         assistant = {
-          chatgpt.enable = false;
-          copilot = {
+          avante-nvim = {
             enable = false;
-            cmp.enable = true;
+            setupOpts = {
+              providers = {
+                openai = {
+                  endpoint = "https://litellm-dev.ixia.intra.cea.fr/v1";
+                  model = "mistrallsmall-22b";
+                };
+              };
+            };
           };
         };
 
