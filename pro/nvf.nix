@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   programs.nvf = {
     enable = true;
@@ -7,12 +8,12 @@
       vim = {
         viAlias = true;
         vimAlias = true;
+
         debugMode = {
           enable = false;
           level = 16;
           logFile = "/tmp/nvim.log";
         };
-
         spellcheck = {
           enable = true;
         };
@@ -44,8 +45,13 @@
           enableExtraDiagnostics = true;
 
           # Languages that will be supported in default and maximal configurations.
-          nix.enable = true;
-          markdown.enable = true;
+          nix = {
+            enable = true;
+            format = {
+              type = "nixfmt";
+              package = pkgs.nixfmt-rfc-style;
+            };
+          };
 
           # Languages that are enabled in the maximal configuration.
           bash.enable = true;
@@ -65,25 +71,13 @@
             enable = true;
             crates.enable = true;
           };
+          terraform = {
+            enable = true;
+            lsp.enable = true;
+            treesitter.enable = true;
+          };
 
           # Language modules that are not as common.
-          assembly.enable = false;
-          astro.enable = false;
-          nu.enable = false;
-          csharp.enable = true;
-          julia.enable = false;
-          vala.enable = false;
-          scala.enable = false;
-          r.enable = false;
-          gleam.enable = false;
-          dart.enable = false;
-          ocaml.enable = false;
-          elixir.enable = false;
-          haskell.enable = false;
-          ruby.enable = false;
-
-          tailwind.enable = false;
-          svelte.enable = false;
 
           # Nim LSP is broken on Darwin and therefore
           # should be disabled by default. Users may still enable
@@ -170,7 +164,7 @@
         };
 
         utility = {
-          ccc.enable = false;
+          ccc.enable = true;
           vim-wakatime.enable = false;
           icon-picker.enable = true;
           surround.enable = true;
@@ -219,7 +213,10 @@
               nix = "110";
               ruby = "120";
               java = "130";
-              go = ["90" "130"];
+              go = [
+                "90"
+                "130"
+              ];
             };
           };
           fastaction.enable = true;
@@ -227,7 +224,7 @@
 
         assistant = {
           avante-nvim = {
-            enable = false;
+            enable = true;
             setupOpts = {
               providers = {
                 openai = {
