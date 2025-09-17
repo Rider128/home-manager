@@ -2,19 +2,15 @@
   config,
   pkgs,
   lib,
-  nixgl,
   ...
-}: {
-  nix = {
-    package = lib.mkForce pkgs.nixVersions.nix_2_28;
-    settings.experimental-features = ["nix-command" "flakes"];
-  };
+}:
+{
 
   #Compatibility with generic linux
 
   targets.genericLinux.enable = true;
   xdg.mime.enable = true;
-  xdg.systemDirs.data = ["${config.home.homeDirectory}/.nix-profile/share/applications"];
+  xdg.systemDirs.data = [ "${config.home.homeDirectory}/.nix-profile/share/applications" ];
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
@@ -28,74 +24,9 @@
   # You should not change this value, even if you update Home Manager. If you do
   # want to update the value, then make sure to first check the Home Manager
   # release notes.
-  home.stateVersion = "24.11"; # Please read the comment before changing.
   nixpkgs.config.allowUnfreePredicate = _: true;
   # The home.packages option allows you to install Nix packages into your
   # environment.
-
-  #wayland.windowManager.hyprland.enable = true;
-  #
-  #wayland.windowManager.hyprland.extraConfig = ''
-  #  # window resize
-  #
-  #  submap = resize
-  #  binde = , right, resizeactive, 10 0
-  #  binde = , left, resizeactive, -10 0
-  #  binde = , up, resizeactive, 0 -10
-  #  binde = , down, resizeactive, 0 10
-  #  bind = , escape, submap, reset
-  #  submap = reset
-  #'';
-
-  #services.hyprpaper.enable = true;
-
-  home.packages = [
-    #CLI tools
-    pkgs.nixd
-    pkgs.alejandra
-    pkgs.vale
-    pkgs.git
-    pkgs.quarto
-    pkgs.nix-output-monitor
-    pkgs.sshuttle
-    pkgs.shfmt
-    pkgs.nerd-fonts.jetbrains-mono
-    pkgs.termshark
-    pkgs.nil
-    pkgs.ollama
-    pkgs.kubectl
-    pkgs.gitoxide
-    pkgs.colmena
-    pkgs.cmake
-    pkgs.restic
-    pkgs.watchexec
-    pkgs.jujutsu
-    pkgs.btop
-    pkgs.inetutils
-    pkgs.lazyjj
-
-    #Desktop tools
-    pkgs.copyq
-    pkgs.bitwarden
-    #pkgs.drawio
-    pkgs.warp-terminal
-    pkgs.element-desktop
-    pkgs.remmina
-    #pkgs.termius
-    pkgs.endeavour
-    pkgs.picocom
-    pkgs.wireshark
-    pkgs.xfce.thunar
-    pkgs.flameshot
-    pkgs.inkscape
-    pkgs.gimp
-    pkgs.pavucontrol
-    pkgs.lens
-    pkgs.filezilla
-    pkgs.kitty
-    #pkgs.tlclient
-    pkgs.bluetui
-  ];
 
   # Services
   #services.clipman.enable = false;
@@ -129,11 +60,6 @@
     EDITOR = "nvim";
     BROWSER = "chromium";
   };
-
-  # Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
-
-  #neovim
 
   #programs.alacritty = {
   #  enable = true;

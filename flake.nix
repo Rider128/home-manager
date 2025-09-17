@@ -22,39 +22,45 @@
     epnix.url = "github:epics-extensions/epnix";
   };
 
-  outputs = {
-    nixpkgs,
-    home-manager,
-    nvf,
-    epnix,
-    ...
-  }: let
-    pkgs = import nixpkgs {
-      system = "x86_64-linux";
-      overlays = [epnix.overlays.default];
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      nvf,
+      epnix,
+      self,
+      ...
+    }:
+    let
+      pkgs = import nixpkgs {
+        system = "x86_64-linux";
+        overlays = [ epnix.overlays.default ];
 
-      epnix = epnix.x86_64-linux.default;
-    };
-  in {
-    homeConfigurations.pro = home-manager.lib.homeManagerConfiguration {
-      inherit pkgs;
+        epnix = epnix.x86_64-linux.default;
+      };
+    in
+    {
+      homeConfigurations.pro = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
 
-      # Specify your home configuration modules here, for example,
-      # the path to your home.nix.
-      modules = [
-        nvf.homeManagerModules.default
-        ./pro
-      ];
+        # Specify your home configuration modules here, for example,
+        # the path to your home.nix.
+        modules = [
+          nvf.homeManagerModules.default
+          ./pro
+          ./common
+        ];
+      };
+      homeConfigurations.perso = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        modules = [
+          {
+            home.username = "matthieu";
+            home.homeDirectory = "/home/matthieu";
+          }
+          ./perso
+          ./common
+        ];
+      };
     };
-    homeConfigurations.perso = home-manager.lib.homeManagerConfiguration {
-      inherit pkgs;
-      modules = [
-        {
-          home.username = "matthieu";
-          home.homeDirectory = "/home/matthieu";
-        }
-        ./perso
-      ];
-    };
-  };
 }
