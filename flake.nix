@@ -20,47 +20,59 @@
       inputs.obsidian-nvim.follows = "obsidian-nvim"; # <- this will use the obsidian-nvim from your inputs
     };
     epnix.url = "github:epics-extensions/epnix";
+    flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs =
-    {
-      nixpkgs,
-      home-manager,
-      nvf,
-      epnix,
-      self,
-      ...
-    }:
-    let
-      pkgs = import nixpkgs {
-        system = "x86_64-linux";
-        overlays = [ epnix.overlays.default ];
-
-        epnix = epnix.x86_64-linux.default;
-      };
-    in
-    {
-      homeConfigurations.pro = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-
-        # Specify your home configuration modules here, for example,
-        # the path to your home.nix.
-        modules = [
-          nvf.homeManagerModules.default
-          ./pro
-          ./common
-        ];
-      };
-      homeConfigurations.perso = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          {
-            home.username = "matthieu";
-            home.homeDirectory = "/home/matthieu";
-          }
-          ./perso
-          ./common
-        ];
-      };
+  outputs = {
+    nixpkgs,
+    home-manager,
+    nvf,
+    epnix,
+    flake-utils,
+    ...
+  }: let
+    pkgs = import nixpkgs {
+      system = "x86_64-linux";
+      overlays = [epnix.overlays.default];
+      epnix = epnix.x86_64-linux.default;
     };
+  in {
+    homeConfigurations.pro = home-manager.lib.homeManagerConfiguration {
+      inherit pkgs;
+
+      # Specify your home configuration modules here, for example,
+      # the path to your home.nix.
+      modules = [
+        nvf.homeManagerModules.default
+        ./pro
+        ./common
+      ];
+    };
+    homeConfigurations.perso = home-manager.lib.homeManagerConfiguration {
+      inherit pkgs;
+      modules = [
+        {
+          home.username = "matthieu";
+          home.homeDirectory = "/home/matthieu";
+        }
+        nvf.homeManagerModules.default
+        ./perso
+        ./common
+      ];
+    };
+    homeConfigurations.mac-matthieu = home-manager.lib.homeManagerConfiguration {
+      pkgs = import nixpkgs {
+        system = "aarch64-darwin";
+      };
+      modules = [
+        {
+          home.username = "matthieudaniel-thomas";
+          home.homeDirectory = "/Users/matthieudaniel-thomas";
+        }
+        nvf.homeManagerModules.default
+        ./common/cli
+        ./common/home.nix
+      ];
+    };
+  };
 }

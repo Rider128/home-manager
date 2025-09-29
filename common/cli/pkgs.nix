@@ -1,8 +1,5 @@
-{ pkgs, ... }:
-{
-
+{pkgs, ...}: {
   home.packages = [
-
     pkgs.nixd
     pkgs.nixfmt-rfc-style
     pkgs.vale
@@ -23,7 +20,5 @@
     pkgs.btop
     pkgs.inetutils
     pkgs.lazyjj
-
-    pkgs.bluetui
   ];
 }
