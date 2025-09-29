@@ -20,9 +20,9 @@
 
         lsp = {
           formatOnSave = true;
-          lspkind.enable = false;
+          lspkind.enable = true;
           lightbulb.enable = true;
-          lspsaga.enable = false;
+          lspsaga.enable = true;
           trouble.enable = true;
           lspSignature.enable = true;
           otter-nvim.enable = true;
@@ -65,7 +65,18 @@
           go.enable = true;
           lua.enable = true;
           zig.enable = true;
-          python.enable = true;
+          python = {
+            enable = true;
+            format = {
+              type = "ruff";
+              package = pkgs.ruff;
+            };
+            lsp = {
+              enable = true;
+
+            };
+
+          };
           typst.enable = true;
           rust = {
             enable = true;
