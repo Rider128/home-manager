@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   home.packages = [
     pkgs.nixd
     pkgs.nixfmt-rfc-style
@@ -20,5 +21,10 @@
     pkgs.btop
     pkgs.inetutils
     pkgs.lazyjj
+    pkgs.lazygit
+    pkgs.lazydocker
+    pkgs.impala
+    pkgs.caligula
+    pkgs.lf
   ];
 }
