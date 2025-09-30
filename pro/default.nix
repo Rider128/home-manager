@@ -3,6 +3,7 @@
     ./chromium.nix
     ./dunst.nix
     ./home.nix
-    #./epnix.nix
+
+    ./epnix.nix
   ];
 }

@@ -6,6 +6,7 @@
 }:
 {
 
+  nixpkgs.config.allowUnfreePredicate = _: true;
   #Compatibility with generic linux
 
   targets.genericLinux.enable = true;
