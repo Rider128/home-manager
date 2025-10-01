@@ -4,7 +4,7 @@
   programs.tmux = {
     enable = true;
     extraConfig = "
-    set-option -g default-shell /volatile/home/md271228/.local/state/nix/profile/bin/zsh
+    set-option -g default-shell ${pkgs.zsh}/bin/zsh
     set-option -g mouse on
     
 

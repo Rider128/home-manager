@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   programs = {
     zsh = {
       enable = true;
@@ -38,7 +39,10 @@
       shellAliases = {
         ll = "ls -lh";
         la = "ls -la";
-        l = "ls -l";
+        l = "${pkgs.eza}/bin/eza --icons=always";
+
+        ls = "${pkgs.eza}/bin/eza --icons=always";
+
         grep = "grep --color=auto";
         egrep = "egrep --color=auto";
         fgrep = "fgrep --color=auto";
@@ -59,7 +63,10 @@
       enable = true;
       enableZshIntegration = true;
       enableBashIntegration = true;
-      historyWidgetOptions = ["--sort" "--exact"];
+      historyWidgetOptions = [
+        "--sort"
+        "--exact"
+      ];
     };
     zoxide = {
       enable = true;
