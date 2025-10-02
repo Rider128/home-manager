@@ -28,13 +28,11 @@
           set -g @continuum-restore 'on'
           set -g @continuum-save-interval '15'
           set -g @continum-boot 'on'
-          # Set the control character to Ctrl+Spacebar (instead of Ctrl+B)
-          set -g prefix C-space
-          unbind-key C-b
-          bind-key C-space send-prefix
+
+
 
           # Set new panes to open in current directory
-          bind c new-window -c "#{pane_current_path}"
+          bind b new-window -c "#{pane_current_path}"
           bind '"' split-window -c "#{pane_current_path}"
           bind % split-window -h -c "#{pane_current_path}"
         '';
