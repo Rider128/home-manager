@@ -23,7 +23,7 @@
     pkgs.lazyjj
     pkgs.lazygit
     pkgs.lazydocker
-    pkgs.impala
+    #pkgs.impala
     pkgs.caligula
     pkgs.lf
   ];
