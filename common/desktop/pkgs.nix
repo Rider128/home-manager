@@ -3,7 +3,7 @@
   home.packages = [
 
     pkgs.copyq
-    pkgs.bitwarden
+    pkgs.bitwarden-desktop
     #pkgs.drawio
     pkgs.warp-terminal
     pkgs.element-desktop

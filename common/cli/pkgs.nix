@@ -11,7 +11,7 @@
     pkgs.nerd-fonts.jetbrains-mono
     pkgs.termshark
     pkgs.nil
-    pkgs.ollama
+    #pkgs.ollama
     pkgs.kubectl
     pkgs.gitoxide
     pkgs.colmena
