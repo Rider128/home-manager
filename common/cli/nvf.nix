@@ -86,6 +86,12 @@
             lsp.enable = true;
             treesitter.enable = true;
           };
+          hcl = {
+            enable = true;
+            format.enable = true;
+            lsp.enable = true;
+            treesitter.enable = true;
+          };
 
           # Language modules that are not as common.
 
