@@ -1,5 +1,5 @@
 default:
-  image: ghcr.io/nixos/nix
+  image: docker.nix-community.org/nixpkgs/nix-flakes 
 stages:  
     - test
     - build
