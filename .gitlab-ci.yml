@@ -21,9 +21,9 @@ test:
 build-perso:
     stage: build
     script:
-    - nix run "nixpkgs#home-manager" $NIX_BUILD_FLAGS  -- build --show-trace -v --flake .#perso
+    - nix run "nixpkgs#home-manager" $NIX_BUILD_FLAGS  -- build --show-trace -v -L --flake .#perso
 
 build-pro:
   stage: build
   script:
-  - nix run "nixpkgs#home-manager" $NIX_BUILD_FLAGS -- build --show-trace -v --flake .#pro
+  - nix run "nixpkgs#home-manager" $NIX_BUILD_FLAGS -- build --show-trace -v -L --flake .#pro
