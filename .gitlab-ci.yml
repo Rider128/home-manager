@@ -1,14 +1,12 @@
 default:
-  tags:
-    - nix
-
-stages:
+  image: ghcr.io/nixos/nix
+stages:  
     - test
     - build
 
 
 variables:
-  NIX_BUILD_FLAGS: "--no-update-lock-file --print-build-logs --show-trace -L"
+  NIX_BUILD_FLAGS: "--no-update-lock-file --print-build-logs --show-trace --extra-experimental-features flakes --extra-experimental-features nix-command -L"
 
 before_script:
  - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.innovalia.cc".insteadOf "ssh://git@gitlab.innovalia.cc:2225"
@@ -23,9 +21,9 @@ test:
 build-perso:
     stage: build
     script:
-    - nix run "nixpkgs#home-manager" -- build --flake .#perso
+    - nix run "nixpkgs#home-manager" $NIX_BUILD_FLAGS  -- build --show-trace -v --flake .#perso
 
 build-pro:
   stage: build
   script:
-  - nix run "nixpkgs#home-manager" -- build --flake .#pro
+  - nix run "nixpkgs#home-manager" $NIX_BUILD_FLAGS -- build --show-trace -v --flake .#pro
