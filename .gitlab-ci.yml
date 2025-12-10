@@ -1,5 +1,5 @@
 default:
-  image: docker.nix-community.org/nixpkgs/nix-flakes 
+  image: nixpkgs/nix-flakes 
 stages:  
     - test
     - build
