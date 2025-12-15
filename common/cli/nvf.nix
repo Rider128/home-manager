@@ -48,9 +48,14 @@
           nix = {
             enable = true;
             format = {
-              type = "nixfmt";
-              package = pkgs.nixfmt-rfc-style;
+              type = [ "nixfmt" ];
             };
+            lsp = {
+              enable = true;
+              servers = "nil";
+            };
+            treesitter.enable = true;
+            extraDiagnostics.enable = true;
           };
 
           # Languages that are enabled in the maximal configuration.
@@ -58,7 +63,7 @@
           clang.enable = true;
           css.enable = true;
           html.enable = true;
-          sql.enable = true;
+          sql.enable = false;
           java.enable = true;
           kotlin.enable = true;
           ts.enable = true;
@@ -68,8 +73,7 @@
           python = {
             enable = true;
             format = {
-              type = "ruff";
-              package = pkgs.ruff;
+              type = [ "ruff" ];
             };
             lsp = {
               enable = true;
