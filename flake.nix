@@ -3,10 +3,10 @@
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
     nixgl.url = "github:guibou/nixGL";
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nvf = {
@@ -18,7 +18,7 @@
       # for example:
       inputs.obsidian-nvim.follows = "obsidian-nvim"; # <- this will use the obsidian-nvim from your inputs
     };
-    epnix.url = "github:epics-extensions/epnix";
+    epnix.url = "github:epics-extensions/epnix/nixos-25.11";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
