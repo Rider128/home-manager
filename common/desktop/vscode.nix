@@ -3,10 +3,11 @@
   config,
   lib,
   ...
-}: {
+}:
+{
   #Vscode
   programs.vscode = {
-    enable = false;
+    enable = true;
     #package = pkgs.vscode;
 
     # extensions = with pkgs.vscode-extensions; [
