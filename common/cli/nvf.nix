@@ -52,7 +52,7 @@
             };
             lsp = {
               enable = true;
-              servers = "nil";
+              servers = "nixd";
             };
             treesitter.enable = true;
             extraDiagnostics.enable = true;
@@ -79,6 +79,7 @@
               enable = true;
 
             };
+            treesitter.enable = true;
 
           };
           typst.enable = true;
