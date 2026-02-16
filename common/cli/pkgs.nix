@@ -6,7 +6,6 @@
     pkgs.vale
     pkgs.git
     pkgs.nix-output-monitor
-    pkgs.sshuttle
     pkgs.shfmt
     pkgs.nerd-fonts.jetbrains-mono
     pkgs.termshark
