@@ -32,11 +32,11 @@
         "sphinxcontrib-typstbuilder": "sphinxcontrib-typstbuilder"
       },
       "locked": {
-        "lastModified": 1771513298,
-        "narHash": "sha256-Kyxwi+uTh/EC2uFZkHXEOu1U0BKrmqxZYVX8Bm9Plgw=",
+        "lastModified": 1773059821,
+        "narHash": "sha256-kd67iZJhD1+P9i8r3/RSA51hayxRKLBBhdQi1XpmB9o=",
         "owner": "epics-extensions",
         "repo": "epnix",
-        "rev": "195f8349e58fb962c9c41609fae9db0d8062b4c3",
+        "rev": "be5090f58ef1c926522a9abc0bc0438055341442",
         "type": "github"
       },
       "original": {
@@ -174,11 +174,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1771744638,
-        "narHash": "sha256-EDLi+YAsEEAmMeZe1v6GccuGRbCkpSZp/+A6g+pivR8=",
+        "lastModified": 1772985280,
+        "narHash": "sha256-FdrNykOoY9VStevU4zjSUdvsL9SzJTcXt4omdEDZDLk=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "cb6c151f5c9db4df0b69d06894dc8484de1f16a0",
+        "rev": "8f736f007139d7f70752657dff6a401a585d6cbc",
         "type": "github"
       },
       "original": {
@@ -298,11 +298,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1771574726,
-        "narHash": "sha256-D1PA3xQv/s4W3lnR9yJFSld8UOLr0a/cBWMQMXS+1Qg=",
+        "lastModified": 1772822230,
+        "narHash": "sha256-yf3iYLGbGVlIthlQIk5/4/EQDZNNEmuqKZkQssMljuw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c217913993d6c6f6805c3b1a3bda5e639adfde6d",
+        "rev": "71caefce12ba78d84fe618cf61644dce01cf3a96",
         "type": "github"
       },
       "original": {
@@ -324,11 +324,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1771704400,
-        "narHash": "sha256-8U9xnN4HdxPfAXAft3lBsArWSv1ZTTxJci1lOA/xpno=",
+        "lastModified": 1772875143,
+        "narHash": "sha256-ENBRe7vCCp/SIG2WRKI2pyAxwnrc9CPuwZ4CtMu4KU4=",
         "owner": "notashelf",
         "repo": "nvf",
-        "rev": "5c38b357da7e8c870350cd1847fb5b2602a28eb0",
+        "rev": "6681e33727409d4ccfa687de981b594110a735d6",
         "type": "github"
       },
       "original": {
@@ -423,11 +423,11 @@
         "pyproject-nix": "pyproject-nix_2"
       },
       "locked": {
-        "lastModified": 1769692653,
-        "narHash": "sha256-o1Cb5rhEs+2WIWx2hDzhBo0a5g7oTBnNm9uLMwv15rg=",
+        "lastModified": 1772539271,
+        "narHash": "sha256-9n+/Pv8U6BT7DDe52TVenrjNOEvIBhRM3PVTSA1pWI8=",
         "owner": "minijackson",
         "repo": "sphinxcontrib-typstbuilder",
-        "rev": "28347a4a530fe803a7a39b571f778bb55400f532",
+        "rev": "e0e934f103c05a20bbab63afe62833b8b56df84b",
         "type": "github"
       },
       "original": {
