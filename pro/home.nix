@@ -3,12 +3,13 @@
   pkgs,
   lib,
   ...
-}: {
+}:
+{
   #Compatibility with generic linux
 
   targets.genericLinux.enable = true;
   xdg.mime.enable = true;
-  xdg.systemDirs.data = ["${config.home.homeDirectory}/.nix-profile/share/applications"];
+  xdg.systemDirs.data = [ "${config.home.homeDirectory}/.nix-profile/share/applications" ];
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
@@ -45,6 +46,7 @@
   };
   home.packages = [
     pkgs.bluetui
+    pkgs.element-desktop
   ];
   # You can also manage environment variables but you will have to manually
   # source
