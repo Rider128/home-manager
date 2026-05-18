@@ -10,10 +10,14 @@
   #Compatibility with generic linux
 
   targets.genericLinux.enable = true;
+  xdg.enable = true;
   xdg.mime.enable = true;
   xdg.systemDirs.data = [ "${config.home.homeDirectory}/.nix-profile/share/applications" ];
   home.packages = [
     pkgs.vesktop
-    pkgs.k9s
+    pkgs.gnome-disk-utility
+    pkgs.mission-center
+    pkgs.discord
+
   ];
 }
