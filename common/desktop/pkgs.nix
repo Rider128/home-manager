@@ -16,6 +16,8 @@
     pkgs.filezilla
     pkgs.kitty
     pkgs.fractal
+    pkgs.ghostty
+    pkgs.logseq
 
   ];
 }

@@ -25,5 +25,6 @@
     #pkgs.impala
     pkgs.caligula
     pkgs.lf
+    pkgs.picocom
   ];
 }
