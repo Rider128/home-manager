@@ -22,6 +22,7 @@
     pkgs.lazyjj
     pkgs.lazygit
     pkgs.lazydocker
+    pkgs.opencode
     #pkgs.impala
     pkgs.caligula
     pkgs.lf

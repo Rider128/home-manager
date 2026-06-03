@@ -77,6 +77,7 @@
           nvf.homeManagerModules.default
           ./common/cli
           ./common/home.nix
+          ./common/desktop/ghostty.nix
         ];
       };
     };
