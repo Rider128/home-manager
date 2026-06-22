@@ -1,9 +1,9 @@
 { pkgs, ... }:
 {
+  nixpkgs.config.permittedInsecurePackages = [ "electron-39.8.10" ];
   home.packages = [
-
-    pkgs.copyq
     pkgs.bitwarden-desktop
+    pkgs.copyq
     #pkgs.drawio
     pkgs.remmina
     pkgs.endeavour
