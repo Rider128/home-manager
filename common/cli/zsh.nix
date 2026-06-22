@@ -34,6 +34,9 @@
         zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
         zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
         eval "$(fzf --zsh)"
+        if [ -z "$IN_NIX_SHELL" ] && [ -z "$IN_NIX_DEVELOP" ] && [ "$TERM" != "dumb" ]; then
+          eval "$(${pkgs.starship}/bin/starship init zsh)"
+        fi
 
       '';
       shellAliases = {
@@ -73,7 +76,8 @@
     };
     starship = {
       enable = true;
-      enableZshIntegration = true;
+      # fix nix shell error
+      enableZshIntegration = false;
     };
 
     zsh.oh-my-zsh.enable = true;

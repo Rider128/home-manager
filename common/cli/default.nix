@@ -2,6 +2,7 @@
   imports = [
     ./direnv.nix
     ./pkgs.nix
+    ./lsp.nix
     ./direnv.nix
     ./jj.nix
     ./neovim.nix

@@ -27,5 +27,8 @@
     pkgs.caligula
     pkgs.lf
     pkgs.picocom
+    pkgs.openbao
+    pkgs.sops
+    pkgs.age
   ];
 }
