@@ -26,7 +26,7 @@
           lspsaga.enable = true;
           trouble.enable = true;
           lspSignature.enable = true;
-          otter-nvim.enable = true;
+          otter-nvim.enable = false;
           nvim-docs-view.enable = true;
         };
 
@@ -41,7 +41,7 @@
         # To list all available language module options, please visit the nvf manual.
         languages = {
           enableFormat = true;
-          enableTreesitter = true;
+          enableTreesitter = false;
           enableExtraDiagnostics = true;
 
           # Languages that will be supported in default and maximal configurations.
@@ -54,7 +54,7 @@
               enable = true;
               servers = [ "nixd" ];
             };
-            treesitter.enable = true;
+            treesitter.enable = false;
             extraDiagnostics.enable = true;
           };
 
@@ -79,7 +79,7 @@
               enable = true;
 
             };
-            treesitter.enable = true;
+            treesitter.enable = false;
 
           };
           typst.enable = true;
@@ -89,13 +89,13 @@
           terraform = {
             enable = true;
             lsp.enable = true;
-            treesitter.enable = true;
+            treesitter.enable = false;
           };
           hcl = {
             enable = true;
             format.enable = true;
             lsp.enable = true;
-            treesitter.enable = true;
+            treesitter.enable = false;
           };
 
           # Language modules that are not as common.
@@ -151,7 +151,7 @@
           nvimBufferline.enable = true;
         };
 
-        treesitter.context.enable = true;
+        treesitter.context.enable = false;
 
         binds = {
           whichKey.enable = true;
@@ -168,7 +168,7 @@
 
         minimap = {
           minimap-vim.enable = true;
-          codewindow.enable = true; # lighter, faster, and uses lua for configuration
+          codewindow.enable = false; # lighter, faster, and uses lua for configuration
         };
 
         dashboard = {
@@ -208,10 +208,6 @@
         };
 
         notes = {
-          obsidian.enable = false; # FIXME: neovim fails to build if obsidian is enabled
-          neorg.enable = false;
-          orgmode.enable = false;
-          #mind-nvim.enable = true;
           todo-comments.enable = true;
         };
 

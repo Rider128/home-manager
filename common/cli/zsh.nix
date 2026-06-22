@@ -12,8 +12,8 @@
 
         bindkey '^R' history-incremental-search-backward
 
-        eval $(keychain --eval ~/.ssh/id_ed25519* --quiet)
-        eval $(keychain --eval --agents ssh --quick --quiet)
+        eval $(${pkgs.keychain}/bin/keychain --eval ~/.ssh/id_ed25519* --quiet)
+        eval $(${pkgs.keychain}/bin/keychain --eval --agents ssh --quick --quiet)
 
         source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh
         # History
@@ -49,6 +49,7 @@
         grep = "grep --color=auto";
         egrep = "egrep --color=auto";
         fgrep = "fgrep --color=auto";
+        rg = "${pkgs.ripgrep}/bin/rg";
         mkdir = "mkdir -p";
         ssha = "ssh -o \"UserKnownHostsFile=/dev/null\" -o \"StrictHostKeyChecking=no\"";
         loadd = "autorandr -l";

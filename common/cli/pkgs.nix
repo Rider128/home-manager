@@ -2,7 +2,7 @@
 {
   home.packages = [
     pkgs.nixd
-    pkgs.nixfmt-rfc-style
+    pkgs.nixfmt
     pkgs.vale
     pkgs.git
     pkgs.nix-output-monitor
