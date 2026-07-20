@@ -10,8 +10,10 @@
     enableZshIntegration = true;
 
     settings = {
-      theme = "Abernathy";
+      theme = "dark:Citruszest,light:Catppuccin Latte";
       background-opacity = "0.95";
+      shell-integration = "zsh";
+
     };
   };
 }
