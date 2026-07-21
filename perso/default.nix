@@ -1,7 +1,7 @@
 {
-  imports = [
-    ./home.nix
-    ./chromium.nix
-  ];
+        imports = [
+                ./home.nix
+                ./chromium.nix
+                ./prismlauncher.nix
+        ];
 }
-
