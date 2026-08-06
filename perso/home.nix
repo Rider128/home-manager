@@ -19,6 +19,9 @@
                 pkgs.mission-center
                 pkgs.discord
                 pkgs.ludusavi
+                pkgs.osu-lazer-bin
+                pkgs.obs-studio
+                pkgs.godot
 
         ];
 }
