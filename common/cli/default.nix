@@ -5,7 +5,6 @@
     ./lsp.nix
     ./direnv.nix
     ./jj.nix
-    ./neovim.nix
     ./nvf.nix
     ./pkgs.nix
     ./tmux.nix
