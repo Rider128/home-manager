@@ -1,6 +1,7 @@
 default:
-  image: ghcr.io/lix-project/lix:2.95.1
-stages:  
+  tags:
+    - nix
+stages:
     - test
     - build
 

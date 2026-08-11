@@ -7,6 +7,7 @@
     ./jj.nix
     ./nvf.nix
     ./pkgs.nix
+    ./ssh.nix
     ./tmux.nix
     ./zsh.nix
   ];
