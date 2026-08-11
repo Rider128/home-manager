@@ -5,6 +5,11 @@
       enable = true;
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
+      history = {
+        size = 5000;
+        path = "~/.zsh_history";
+
+      };
 
       initContent = ''
         bindkey "^[[1;5C" forward-word
@@ -12,13 +17,11 @@
 
         bindkey '^R' history-incremental-search-backward
 
-        eval $(${pkgs.keychain}/bin/keychain --eval ~/.ssh/id_ed25519* --quiet)
-        eval $(${pkgs.keychain}/bin/keychain --eval --agents ssh --quick --quiet)
+        #eval $(${pkgs.keychain}/bin/keychain --eval ~/.ssh/id_ed25519* --quiet)
+        #eval $(${pkgs.keychain}/bin/keychain --eval ssh --quick --quiet)
 
         source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh
         # History
-        HISTSIZE=5000
-        HISTFILE=~/.zsh_history
         SAVEHIST=$HISTSIZE
         HISTDUP=erase
         setopt appendhistory
@@ -37,6 +40,8 @@
         if [ -z "$IN_NIX_SHELL" ] && [ -z "$IN_NIX_DEVELOP" ] && [ "$TERM" != "dumb" ]; then
           eval "$(${pkgs.starship}/bin/starship init zsh)"
         fi
+        # Use bitwarden
+        ${if pkgs.stdenv.isDarwin then "export SSH_AUTH_SOCK=$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock" else "$HOME/.bitwarden-ssh-agent.sock"}
 
       '';
       shellAliases = {
