@@ -73,13 +73,10 @@
         user = "matthieu";
       };
 
-      "203.0.113.226" = {
-        extraOptions = {
-          KexAlgorithms = "diffie-hellman-group1-sha1";
-          Ciphers = "3des-cbc";
-          HostKeyAlgorithms = "+ssh-rsa";
+      "jade" = {
+        hostname = "212.227.211.230";
+        user = "nixos";
         };
       };
     };
-  };
 }
