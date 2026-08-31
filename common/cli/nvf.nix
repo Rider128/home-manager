@@ -168,7 +168,6 @@
 
         minimap = {
           minimap-vim.enable = true;
-          codewindow.enable = false; # lighter, faster, and uses lua for configuration
         };
 
         dashboard = {

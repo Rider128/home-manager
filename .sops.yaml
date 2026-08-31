@@ -1,0 +1,7 @@
+keys:
+  - &mac age17uj4rjnwt345apmectt38k375dyjl890506gxjpjfkd36t5yqdgqavyz9m
+creation_rules:
+  - path_regex: ^secrets/.*\.ya?ml$
+    key_groups:
+    - age:
+      - *mac

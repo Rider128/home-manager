@@ -7,16 +7,13 @@
     pkgs.git
     pkgs.nix-output-monitor
     pkgs.shfmt
-    pkgs.nerd-fonts.jetbrains-mono
     pkgs.termshark
-    pkgs.nil
     #pkgs.ollama
     pkgs.kubectl
     pkgs.gitoxide
     pkgs.colmena
     pkgs.restic
     pkgs.watchexec
-    pkgs.jujutsu
     pkgs.btop
     pkgs.inetutils
     pkgs.lazyjj
@@ -26,7 +23,6 @@
     #pkgs.impala
     pkgs.caligula
     pkgs.lf
-    pkgs.picocom
     pkgs.openbao
     pkgs.sops
     pkgs.age

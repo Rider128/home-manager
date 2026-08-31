@@ -15,8 +15,6 @@
         bindkey "^[[1;5C" forward-word
         bindkey "^[[1;5D" backward-word
 
-        bindkey '^R' history-incremental-search-backward
-
         #eval $(${pkgs.keychain}/bin/keychain --eval ~/.ssh/id_ed25519* --quiet)
         #eval $(${pkgs.keychain}/bin/keychain --eval ssh --quick --quiet)
 

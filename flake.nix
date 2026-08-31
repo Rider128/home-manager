@@ -4,7 +4,6 @@
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    nixgl.url = "github:guibou/nixGL";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -16,68 +15,54 @@
       inputs.nixpkgs.follows = "nixpkgs";
       # Optionally, you can also override individual plugins
       # for example:
-      inputs.obsidian-nvim.follows = "obsidian-nvim"; # <- this will use the obsidian-nvim from your inputs
+      inputs.obsidian-nvim.follows = "obsidian-nvim";
     };
     epnix.url = "github:epics-extensions/epnix/nixos-25.11";
-    flake-utils.url = "github:numtide/flake-utils";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    {
-      nixpkgs,
-      home-manager,
-      nvf,
-      epnix,
-      ...
-    }:
+    { nixpkgs, home-manager, nvf, epnix, sops-nix, ... }:
     let
       pkgs = import nixpkgs {
         system = "x86_64-linux";
-        overlays = [
-          epnix.overlays.default
-
-        ];
+        overlays = [ epnix.overlays.default ];
         epnix = epnix.x86_64-linux.default;
-
       };
-
+      pkgsDarwin = import nixpkgs {
+        system = "aarch64-darwin";
+      };
+      # Base modules communs à tous les profils Linux
+      linuxBase = [
+        nvf.homeManagerModules.default
+        sops-nix.homeManagerModules.default
+        ./common
+        ./linux
+        ./secrets/secret.nix
+      ];
     in
     {
       homeConfigurations.pro = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        # Specify your home configuration modules here, for example,
-        # the path to your home.nix.
-        modules = [
-          nvf.homeManagerModules.default
-          ./pro
-          ./common
-        ];
+        pkgs = pkgs;
+        modules = linuxBase ++ [ ./pro ];
       };
+
       homeConfigurations.perso = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          {
-            home.username = "matthieu";
-            home.homeDirectory = "/home/matthieu";
-          }
-          nvf.homeManagerModules.default
-          ./perso
-          ./common
-        ];
+        pkgs = pkgs;
+        modules = linuxBase ++ [ ./perso ];
       };
+
       homeConfigurations.mac-matthieu = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs {
-          system = "aarch64-darwin";
-        };
+        pkgs = pkgsDarwin;
         modules = [
-          {
-            home.username = "matthieudaniel-thomas";
-            home.homeDirectory = "/Users/matthieudaniel-thomas";
-          }
           nvf.homeManagerModules.default
-          ./common/cli
-          ./common/home.nix
-          ./common/desktop/ghostty.nix
+          sops-nix.homeManagerModules.default
+          ./common
+          ./darwin
+          ./secrets/secret.nix
         ];
       };
     };

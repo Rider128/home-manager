@@ -1,10 +1,9 @@
 {
   imports = [
-    ./direnv.nix
-    ./pkgs.nix
-    ./lsp.nix
+    ./atuin.nix
     ./direnv.nix
     ./jj.nix
+    ./lsp.nix
     ./nvf.nix
     ./pkgs.nix
     ./ssh.nix
