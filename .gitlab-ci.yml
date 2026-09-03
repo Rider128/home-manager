@@ -1,28 +1,22 @@
-default:
-  tags:
-    - nix
+include:
+  - project: 'nix/ci-template'
+    ref: 'main'
+    file: 'nix.gitlab-ci.yml'
+
 stages:
-    - test
-    - build
-
-before_script:
- - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.innovalia.cc".insteadOf "ssh://git@gitlab.innovalia.cc:2225"
- - mkdir -p ~/.config/nix
- - echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
-
-
-
+  - test
+  - build
 test:
-    stage: test
-    script:
-    - nix flake check $NIX_BUILD_FLAGS
+  extends: .nix-flake-check
 
 build-perso:
+    extends: .nix-base
     stage: build
     script:
     - nix run "nixpkgs#home-manager" $NIX_BUILD_FLAGS  -- build --show-trace -v -L --flake .#perso
 
 build-pro:
+  extends: .nix-base
   stage: build
   script:
   - nix run "nixpkgs#home-manager" $NIX_BUILD_FLAGS -- build --show-trace -v -L --flake .#pro
