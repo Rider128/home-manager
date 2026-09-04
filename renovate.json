@@ -8,16 +8,31 @@
   },
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["at any time"],
     "automerge": true,
-    "automergeType": "pr"
+    "automergeType": "pr",
+    "schedule": [
+      "at any time"
+    ]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": []
   },
   "packageRules": [
     {
-      "description": "Désactiver l'édition directe du flake.nix par Renovate (évite les erreurs regex)",
       "matchManagers": ["nix"],
-      "matchUpdateTypes": ["major", "minor", "patch", "pin"],
-      "enabled": false
+      "matchDatasources": ["git-refs"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "minor",
+        "pin"
+      ],
+      "enabled": false,
+      "digest": {
+        "enabled": true
+      }
     }
   ]
+
 }
