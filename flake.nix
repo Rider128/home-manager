@@ -22,6 +22,9 @@
                         url = "github:Mic92/sops-nix";
                         inputs.nixpkgs.follows = "nixpkgs";
                 };
+                colmena = {
+                        url = "github:zhaofengli/colmena";
+                };
         };
 
         outputs =
@@ -31,6 +34,7 @@
                         nvf,
                         epnix,
                         sops-nix,
+                        colmena,
                         ...
                 }:
                 let
@@ -50,16 +54,25 @@
                                 ./linux
                                 ./secrets/secret.nix
                         ];
+
+                        # Arguments supplémentaires passés à tous les modules
+                        colmenaPkg = colmena.packages.${pkgs.system}.colmena;
+                        colmenaPkgDarwin = colmena.packages.aarch64-darwin.colmena;
+                        specialArgs = {
+                                colmena = colmenaPkg;
+                        };
                 in
                 {
                         homeConfigurations.pro = home-manager.lib.homeManagerConfiguration {
                                 pkgs = pkgs;
                                 modules = linuxBase ++ [ ./pro ];
+                                extraSpecialArgs = specialArgs;
                         };
 
                         homeConfigurations.perso = home-manager.lib.homeManagerConfiguration {
                                 pkgs = pkgs;
                                 modules = linuxBase ++ [ ./perso ];
+                                extraSpecialArgs = specialArgs;
                         };
 
                         homeConfigurations.mac-matthieu = home-manager.lib.homeManagerConfiguration {
@@ -69,9 +82,11 @@
                                         sops-nix.homeManagerModules.default
                                         ./common
                                         ./darwin
-                                        ./perso/ssh.nix
                                         ./secrets/secret.nix
                                 ];
+                                extraSpecialArgs = {
+                                        colmena = colmenaPkgDarwin;
+                                };
                         };
                 };
 }

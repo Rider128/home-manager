@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, colmena, ... }:
 {
   home.packages = [
     pkgs.nixd
@@ -11,7 +11,7 @@
     #pkgs.ollama
     pkgs.kubectl
     pkgs.gitoxide
-    pkgs.colmena
+    colmena
     pkgs.restic
     pkgs.watchexec
     pkgs.btop
