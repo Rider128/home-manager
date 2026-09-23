@@ -7,5 +7,5 @@ creation_rules:
     key_groups:
     - age:
       - *mac
-      - *pro 
-      - &pyrite
+      - *pro
+      - *pyrite
