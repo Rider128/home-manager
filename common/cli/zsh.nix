@@ -14,10 +14,6 @@
                         initContent = ''
                                 bindkey "^[[1;5C" forward-word
                                 bindkey "^[[1;5D" backward-word
-
-                                #eval $(${pkgs.keychain}/bin/keychain --eval ~/.ssh/id_ed25519* --quiet)
-                                #eval $(${pkgs.keychain}/bin/keychain --eval ssh --quick --quiet)
-
                                 source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh
                                 # History
                                 SAVEHIST=$HISTSIZE
@@ -43,7 +39,7 @@
                                         if pkgs.stdenv.isDarwin then
                                                 "export SSH_AUTH_SOCK=$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
                                         else
-                                                "export SSH_AUTH_SOCK=$HOME/.bitwarden-ssh-agent.sock"
+                                                "$HOME/.bitwarden-ssh-agent.sock"
                                 }
                                 export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
 

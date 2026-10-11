@@ -10,7 +10,7 @@
                 enableZshIntegration = true;
 
                 settings = {
-                        theme = "dark:Citruszest,light:Dayfox";
+                        theme = "dark:Citruszest,light:catppuccin-latte";
                         background-opacity = "0.95";
                         shell-integration = "zsh";
 
