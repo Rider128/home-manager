@@ -1,14 +1,17 @@
 {
-  config,
   pkgs,
-  lib,
   ...
 }:
 {
   nixpkgs.config.allowUnfreePredicate = _: true;
 
-  home.username = "md271228";
-  home.homeDirectory = "/home/md271228";
+  home.username = "matthieu";
+  home.homeDirectory = "/home/matthieu";
+
+  programs.jujutsu.settings.user = {
+    name = "Matthieu Daniel-Thomas";
+    email = "matthieu.daniel.thomas.2@gmail.com";
+  };
 
   home.packages = [
     pkgs.bluetui

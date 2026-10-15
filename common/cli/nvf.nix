@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   programs.nvf = {
     enable = true;
@@ -125,7 +125,11 @@
         statusline = {
           lualine = {
             enable = true;
-            theme = "catppuccin";
+            setupOpts.options.theme = "catppuccin";
+            integrations.breadcrumbs = {
+              nvim-navic.enable = true;
+              navbuddy.enable = true;
+            };
           };
         };
 
@@ -223,10 +227,6 @@
           colorizer.enable = true;
           modes-nvim.enable = false; # the theme looks terrible with catppuccin
           illuminate.enable = true;
-          breadcrumbs = {
-            enable = true;
-            navbuddy.enable = true;
-          };
           smartcolumn = {
             enable = true;
             setupOpts.custom_colorcolumn = {
@@ -241,20 +241,6 @@
             };
           };
           fastaction.enable = true;
-        };
-
-        assistant = {
-          avante-nvim = {
-            enable = true;
-            setupOpts = {
-              providers = {
-                openai = {
-                  endpoint = "https://litellm-dev.ixia.intra.cea.fr/v1";
-                  model = "mistrallsmall-22b";
-                };
-              };
-            };
-          };
         };
 
         session = {

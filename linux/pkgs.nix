@@ -4,12 +4,13 @@
     # Linux-specific CLI
     pkgs.picocom
     pkgs.nerd-fonts.jetbrains-mono
+    pkgs.mycli
 
     # Linux-specific desktop
     pkgs.copyq
     pkgs.remmina
     pkgs.endeavour
-    pkgs.xfce.thunar
+    pkgs.thunar
     pkgs.flameshot
     pkgs.pavucontrol
     pkgs.fractal

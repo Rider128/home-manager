@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, ... }:
 {
   sops = {
     defaultSopsFile = ./secrets.yaml;
@@ -6,6 +6,7 @@
 
     secrets = {
       atuin_key = { };
+      ssh_config = { };
     };
 
     # Utilise la clé age dérivée de ta clé SSH

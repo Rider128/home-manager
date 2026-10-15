@@ -3,7 +3,8 @@
   config,
   lib,
   ...
-}: {
+}:
+{
   #Chromium
   programs.chromium = {
     enable = true;
@@ -20,12 +21,12 @@
     #};
 
     extensions = [
-      {id = "heflipieckodmcppbnembejjmabajjjj";} #Buttercup
-      {id = "cjpalhdlnbpafiamejdnhcphjbkeiagm";} #Ublock origin
-      {id = "nngceckbapebfimnlniiiahkandclblb";} #Bitwarden
-      {id = "oldceeleldhonbafppcapldpdifcinji";} #Drawio
-      {id = "gphhapmejobijbbhgpjhcjognlahblep";} #Gnome Extensions
-      {id = "efobhjmgoddhfdhaflheioeagkcknoji";} #Vertical Tabs
+      { id = "heflipieckodmcppbnembejjmabajjjj"; } # Buttercup
+      { id = "cjpalhdlnbpafiamejdnhcphjbkeiagm"; } # Ublock origin
+      { id = "nngceckbapebfimnlniiiahkandclblb"; } # Bitwarden
+      { id = "oldceeleldhonbafppcapldpdifcinji"; } # Drawio
+      { id = "gphhapmejobijbbhgpjhcjognlahblep"; } # Gnome Extensions
+      { id = "efobhjmgoddhfdhaflheioeagkcknoji"; } # Vertical Tabs
     ];
   };
 }
