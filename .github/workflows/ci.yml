@@ -20,7 +20,7 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@v16
 
       - name: Setup Magic Nix Cache
-        uses: DeterminateSystems/magic-nix-cache-action@v9
+        uses: DeterminateSystems/magic-nix-cache-action@v15
 
       - name: Check Nix Flake
         run: nix flake check --all-systems --no-build
@@ -41,7 +41,7 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@v16
 
       - name: Setup Magic Nix Cache
-        uses: DeterminateSystems/magic-nix-cache-action@v9
+        uses: DeterminateSystems/magic-nix-cache-action@v15
 
       - name: Build Linux Perso
         run: nix run nixpkgs#home-manager -- build --flake .#perso -b backup
