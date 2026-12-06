@@ -2,8 +2,8 @@
   description = "Home Manager configuration of matthieu";
 
   inputs = {
-    # Specify the source of Home Manager and Nixpkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,6 +27,7 @@
   outputs =
     {
       nixpkgs,
+      nixpkgs-unstable,
       home-manager,
       nvf,
       epnix,
@@ -40,7 +41,13 @@
         overlays = [ epnix.overlays.default ];
         epnix = epnix.x86_64-linux.default;
       };
+      pkgsUnstable = import nixpkgs-unstable {
+        system = "x86_64-linux";
+      };
       pkgsDarwin = import nixpkgs {
+        system = "aarch64-darwin";
+      };
+      pkgsDarwinUnstable = import nixpkgs-unstable {
         system = "aarch64-darwin";
       };
       # Base modules communs à tous les profils Linux
@@ -52,7 +59,6 @@
         ./secrets/secret.nix
       ];
 
-      # Arguments supplémentaires passés à tous les modules
       colmenaPkg = colmena.packages.${pkgs.stdenv.hostPlatform.system}.colmena;
       colmenaPkgDarwin = colmena.packages.aarch64-darwin.colmena;
       specialArgs = {
@@ -63,13 +69,23 @@
       homeConfigurations = {
         pro = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-          modules = linuxBase ++ [ ./pro ];
+          modules = linuxBase ++ [
+            {
+              _module.args.piCodingAgent = pkgsUnstable.pi-coding-agent;
+            }
+            ./pro
+          ];
           extraSpecialArgs = specialArgs;
         };
 
         perso = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-          modules = linuxBase ++ [ ./perso ];
+          modules = linuxBase ++ [
+            {
+              _module.args.piCodingAgent = pkgsUnstable.pi-coding-agent;
+            }
+            ./perso
+          ];
           extraSpecialArgs = specialArgs;
         };
 
@@ -78,6 +94,9 @@
           modules = [
             nvf.homeManagerModules.default
             sops-nix.homeManagerModules.default
+            {
+              _module.args.piCodingAgent = pkgsDarwinUnstable.pi-coding-agent;
+            }
             ./common
             ./darwin
             ./secrets/secret.nix
