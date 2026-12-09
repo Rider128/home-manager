@@ -6,6 +6,8 @@ include:
 stages:
   - test
   - build
+  - mirror
+
 test:
   extends: .nix-flake-check
 
@@ -20,3 +22,17 @@ build-pro:
   stage: build
   script:
   - nix run "nixpkgs#home-manager" $NIX_BUILD_FLAGS -- build --show-trace -v -L --flake .#pro
+
+
+mirror-github:
+  stage: mirror
+  image: alpine
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+  before_script:
+    - apk add --no-cache git openssh-client
+    - install -d -m 700 ~/.ssh
+    - install -m 600 "$GITHUB_SSH_PRIVATE_KEY" ~/.ssh/id_ed25519
+    - install -m 644 "$GITHUB_SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
+  script:
+    - GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -i ~/.ssh/id_ed25519' git push git@github.com:rider128/home-manager.git "$CI_COMMIT_SHA:refs/heads/main"
