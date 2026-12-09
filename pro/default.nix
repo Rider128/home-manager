@@ -1,6 +1,5 @@
 {
-  imports = [
-    ./home.nix
-    ./epnix.nix
-  ];
+        imports = [
+                ./home.nix
+        ];
 }

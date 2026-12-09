@@ -14,7 +14,6 @@
                         # instance of nixpkgs. This is safe to do as nvf does not depend on a binary cache.
                         inputs.nixpkgs.follows = "nixpkgs";
                 };
-                epnix.url = "github:epics-extensions/epnix/nixos-25.11";
                 sops-nix = {
                         url = "github:Mic92/sops-nix";
                         inputs.nixpkgs.follows = "nixpkgs";
@@ -30,7 +29,6 @@
                         nixpkgs-unstable,
                         home-manager,
                         nvf,
-                        epnix,
                         sops-nix,
                         colmena,
                         ...
@@ -38,8 +36,6 @@
                 let
                         pkgs = import nixpkgs {
                                 system = "x86_64-linux";
-                                overlays = [ epnix.overlays.default ];
-                                epnix = epnix.x86_64-linux.default;
                         };
                         pkgsUnstable = import nixpkgs-unstable {
                                 system = "x86_64-linux";
@@ -50,9 +46,9 @@
                                         (final: prev: {
                                                 # Thrift 0.24's bundled Catch tests fail to compile on Apple Silicon.
                                                 thrift = prev.thrift.overrideAttrs (old: {
-                                                        cmakeFlags = builtins.filter (
-                                                                flag: !(final.lib.hasPrefix "-DBUILD_TESTING:" flag)
-                                                        ) old.cmakeFlags ++ [ (final.lib.cmakeBool "BUILD_TESTING" false) ];
+                                                        cmakeFlags =
+                                                                builtins.filter (flag: !(final.lib.hasPrefix "-DBUILD_TESTING:" flag)) old.cmakeFlags
+                                                                ++ [ (final.lib.cmakeBool "BUILD_TESTING" false) ];
                                                 });
                                         })
                                 ];
