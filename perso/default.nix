@@ -1,5 +1,7 @@
 {
         imports = [
+                ./atuin.nix
+                ./secrets/secret.nix
                 ./home.nix
                 ./prismlauncher.nix
                 ./ssh.nix

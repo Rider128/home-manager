@@ -1,7 +1,6 @@
 {
         imports = [
                 ./ai
-                ./atuin.nix
                 ./direnv.nix
                 ./jj.nix
                 ./lsp.nix

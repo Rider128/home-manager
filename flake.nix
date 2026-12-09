@@ -59,10 +59,8 @@
                         # Base modules communs à tous les profils Linux
                         linuxBase = [
                                 nvf.homeManagerModules.default
-                                sops-nix.homeManagerModules.default
                                 ./common
                                 ./linux
-                                ./secrets/secret.nix
                         ];
 
                         colmenaPkg = colmena.packages.${pkgs.stdenv.hostPlatform.system}.colmena;
@@ -87,6 +85,7 @@
                                 perso = home-manager.lib.homeManagerConfiguration {
                                         inherit pkgs;
                                         modules = linuxBase ++ [
+                                                sops-nix.homeManagerModules.default
                                                 {
                                                         _module.args.piCodingAgent = pkgsUnstable.pi-coding-agent;
                                                 }
@@ -99,13 +98,11 @@
                                         pkgs = pkgsDarwin;
                                         modules = [
                                                 nvf.homeManagerModules.default
-                                                sops-nix.homeManagerModules.default
                                                 {
                                                         _module.args.piCodingAgent = pkgsDarwinUnstable.pi-coding-agent;
                                                 }
                                                 ./common
                                                 ./darwin
-                                                ./secrets/secret.nix
                                         ];
                                         extraSpecialArgs = {
                                                 colmena = colmenaPkgDarwin;

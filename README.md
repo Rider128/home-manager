@@ -15,7 +15,7 @@ The flake defines three distinct profiles:
 * **`common/`** : Shared base used across all machines (CLI tools, Zsh shell with Starship, Jujutsu, Atuin, Ghostty...).
 * **`darwin/`** & **`linux/`** : OS-specific adjustments and integrations.
 * **`perso/`** & **`pro/`** : Packages and configurations specific to each profile.
-* **`secrets/`** : Keys and hosts encrypted with `sops-nix` and `age`.
+* **`perso/secrets/`** : Keys and hosts for the `perso` profile, encrypted with `sops-nix` and `age`.
 
 ## Neovim Setup
 
