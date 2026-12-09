@@ -46,6 +46,16 @@
                         };
                         pkgsDarwin = import nixpkgs {
                                 system = "aarch64-darwin";
+                                overlays = [
+                                        (final: prev: {
+                                                # Thrift 0.24's bundled Catch tests fail to compile on Apple Silicon.
+                                                thrift = prev.thrift.overrideAttrs (old: {
+                                                        cmakeFlags = builtins.filter (
+                                                                flag: !(final.lib.hasPrefix "-DBUILD_TESTING:" flag)
+                                                        ) old.cmakeFlags ++ [ (final.lib.cmakeBool "BUILD_TESTING" false) ];
+                                                });
+                                        })
+                                ];
                         };
                         pkgsDarwinUnstable = import nixpkgs-unstable {
                                 system = "aarch64-darwin";
