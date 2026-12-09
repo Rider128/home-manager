@@ -1,24 +1,7 @@
+{ pkgs, ... }:
 {
-  config,
-  pkgs,
-  lib,
-  ...
-}:
-{
-  imports = [
-    ./chromium.nix
-    ./dunst.nix
-    ./pkgs.nix
-  ];
-
-  # Generic Linux compatibility (non-NixOS)
+  # Generic Linux compatibility (non-NixOS), including CLI-only hosts.
   targets.genericLinux.enable = true;
   xdg.enable = true;
-  xdg.mime.enable = true;
-  xdg.systemDirs.data = [ "${config.home.homeDirectory}/.nix-profile/share/applications" ];
-
-  # Chromium is only installed on Linux
-  home.sessionVariables = {
-    BROWSER = "chromium";
-  };
+  home.packages = [ pkgs.picocom ];
 }

@@ -1,10 +1,16 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
+        imports = [
+                ./chromium.nix
+                ./dunst.nix
+        ];
+
+        xdg.mime.enable = true;
+        xdg.systemDirs.data = [ "${config.home.homeDirectory}/.nix-profile/share/applications" ];
+        home.sessionVariables.BROWSER = "chromium";
+
         home.packages = [
-                # Linux-specific CLI
-                pkgs.picocom
                 pkgs.nerd-fonts.jetbrains-mono
-                pkgs.mycli
 
                 # Linux-specific desktop
                 pkgs.copyq

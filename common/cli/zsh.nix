@@ -39,13 +39,6 @@
                                 if [ -z "$IN_NIX_SHELL" ] && [ -z "$IN_NIX_DEVELOP" ] && [ "$TERM" != "dumb" ]; then
                                   eval "$(${pkgs.starship}/bin/starship init zsh)"
                                 fi
-                                # Use bitwarden
-                                ${
-                                        if pkgs.stdenv.isDarwin then
-                                                "export SSH_AUTH_SOCK=$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
-                                        else
-                                                "export SSH_AUTH_SOCK=$HOME/.bitwarden-ssh-agent.sock"
-                                }
                                 export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
                                 # Hermes Desktop patch
                                 export PATH="$HOME/.local/bin:$PATH"

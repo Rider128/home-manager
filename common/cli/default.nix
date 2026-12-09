@@ -8,5 +8,6 @@
                 ./pkgs.nix
                 ./tmux.nix
                 ./zsh.nix
+                ./zellij.nix
         ];
 }

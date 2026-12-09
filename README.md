@@ -8,11 +8,10 @@ The flake defines three distinct profiles:
 
 * **`mac-matthieu`** : My macOS setup (Apple Silicon).
 * **`perso`** : My personal Linux desktop (daily driver, media & desktop apps).
-* **`pro`** : My Linux work profile (development tools and specific packages like EPICS).
-
+* **`pro`** : cli only version of home manager
 ## Structure
 
-* **`common/`** : Shared base used across all machines (CLI tools, Zsh shell with Starship, Jujutsu, Atuin, Ghostty...).
+* **`common/`** : Shared CLI base (Zsh, Starship, Jujutsu, Neovim) and opt-in desktop modules for `perso` and `mac-matthieu`.
 * **`darwin/`** & **`linux/`** : OS-specific adjustments and integrations.
 * **`perso/`** & **`pro/`** : Packages and configurations specific to each profile.
 * **`perso/secrets/`** : Keys and hosts for the `perso` profile, encrypted with `sops-nix` and `age`.
